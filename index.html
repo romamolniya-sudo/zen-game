@@ -2,16 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>🧘‍♀️ Дзен Атака</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   font-family: 'Segoe UI', Arial, sans-serif;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #bg {
@@ -46,7 +50,8 @@ body {
   position: fixed;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 190px; height: 190px;
+  width: clamp(130px, 38vw, 190px);
+  height: clamp(130px, 38vw, 190px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255,200,255,0.18) 0%, transparent 70%);
   border: 2px solid rgba(255,200,255,0.35);
@@ -70,7 +75,7 @@ body {
 }
 #girl {
   display: block;
-  font-size: 96px;
+  font-size: clamp(60px, 18vw, 96px);
   user-select: none;
   filter: drop-shadow(0 0 18px rgba(255,200,255,0.7));
   animation: girlBreath 4s ease-in-out infinite;
@@ -127,52 +132,62 @@ body {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  padding: 10px 18px;
+  padding: 10px 12px;
+  padding-top: max(10px, env(safe-area-inset-top));
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: rgba(0,0,0,0.32);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 6px;
 }
 .basket-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   background: rgba(255,255,255,0.1);
-  border-radius: 18px;
-  padding: 8px 18px;
+  border-radius: 14px;
+  padding: 6px 10px;
   border: 1px solid rgba(255,255,255,0.18);
+  flex-shrink: 0;
 }
 .basket-box.good { border-color: rgba(100,255,150,0.45); box-shadow: 0 0 14px rgba(100,255,150,0.18); }
 .basket-box.bad  { border-color: rgba(255,80,80,0.45);   box-shadow: 0 0 14px rgba(255,80,80,0.18);  }
-.b-label { color: rgba(255,255,255,0.65); font-size: 12px; line-height: 1.2; }
-.b-count { color: #fff; font-size: 24px; font-weight: bold; line-height: 1; }
+.b-label { color: rgba(255,255,255,0.65); font-size: 10px; line-height: 1.2; }
+.b-count { color: #fff; font-size: 20px; font-weight: bold; line-height: 1; }
 
 #center-hud {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
 }
 #level-badge {
   color: white;
-  font-size: 13px;
+  font-size: 11px;
   opacity: 0.85;
   background: rgba(255,255,255,0.1);
-  border-radius: 10px;
-  padding: 3px 14px;
+  border-radius: 8px;
+  padding: 2px 10px;
+  white-space: nowrap;
 }
 #bar-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
+  width: 100%;
+  justify-content: center;
 }
-#bar-icon-l, #bar-icon-r { font-size: 13px; opacity: 0.6; }
+#bar-icon-l, #bar-icon-r { font-size: 12px; opacity: 0.6; flex-shrink: 0; }
 #balance-bar {
-  width: 170px; height: 10px;
+  width: 100%;
+  max-width: 120px;
+  height: 8px;
   background: rgba(255,255,255,0.15);
-  border-radius: 5px;
+  border-radius: 4px;
   overflow: hidden;
   position: relative;
 }
@@ -181,13 +196,13 @@ body {
   top: 0; left: 0;
   height: 100%;
   width: 50%;
-  border-radius: 5px;
+  border-radius: 4px;
   background: #4caf50;
   transition: width 0.4s, background 0.4s;
 }
 #bar-sub {
   color: rgba(255,255,255,0.5);
-  font-size: 11px;
+  font-size: 10px;
   text-align: center;
 }
 
@@ -220,7 +235,7 @@ body {
 /* ── Speed notify ── */
 #notify {
   position: fixed;
-  top: 68px;
+  top: calc(max(10px, env(safe-area-inset-top)) + 58px);
   left: 50%;
   transform: translateX(-50%);
   background: rgba(140,0,200,0.85);
@@ -251,31 +266,31 @@ body {
   text-align: center;
   color: white;
 }
-.ov-title    { font-size: 50px; margin-bottom: 14px; line-height: 1.1; }
-.ov-subtitle { font-size: 18px; opacity: 0.82; margin-bottom: 24px; max-width: 500px; line-height: 1.7; }
+.ov-title    { font-size: clamp(30px, 10vw, 50px); margin-bottom: 10px; line-height: 1.1; }
+.ov-subtitle { font-size: clamp(14px, 4vw, 18px); opacity: 0.82; margin-bottom: 16px; max-width: 500px; line-height: 1.6; }
 .rules-grid  {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 28px;
-  max-width: 480px;
+  gap: 8px;
+  margin-bottom: 20px;
+  max-width: 420px;
   width: 100%;
 }
 .rule-box {
   background: rgba(255,255,255,0.08);
-  border-radius: 14px;
-  padding: 14px 12px;
+  border-radius: 12px;
+  padding: 10px 9px;
   border: 1px solid rgba(255,255,255,0.14);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: clamp(11px, 3vw, 13px);
+  line-height: 1.5;
 }
-.rule-box .big-emoji { font-size: 26px; margin-bottom: 7px; display: block; }
+.rule-box .big-emoji { font-size: clamp(18px, 5vw, 24px); margin-bottom: 5px; display: block; }
 .btn-play {
   background: linear-gradient(135deg, #9c27b0, #e91e8c, #ff6090);
   color: white;
   border: none;
-  padding: 15px 50px;
-  font-size: 19px;
+  padding: 14px 44px;
+  font-size: clamp(16px, 4.5vw, 19px);
   font-weight: bold;
   border-radius: 35px;
   cursor: pointer;
@@ -283,22 +298,21 @@ body {
   transition: transform 0.2s, box-shadow 0.2s;
   letter-spacing: 0.4px;
 }
-.btn-play:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 10px 38px rgba(233,30,140,0.65);
+.btn-play:active {
+  transform: scale(0.97);
 }
 .stats-row {
   display: flex;
-  gap: 18px;
-  margin-bottom: 26px;
+  gap: 10px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
   justify-content: center;
 }
 .stat-box {
   background: rgba(255,255,255,0.1);
-  border-radius: 12px;
-  padding: 10px 20px;
-  font-size: 17px;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: clamp(13px, 3.5vw, 16px);
 }
 </style>
 </head>
@@ -424,7 +438,7 @@ const W = () => window.innerWidth;
 const H = () => window.innerHeight;
 const CX = () => W() / 2;
 const CY = () => H() / 2;
-const CATCH_R = 88; // px
+const CATCH_R = Math.min(window.innerWidth, window.innerHeight) < 500 ? 65 : 88;
 
 /* ─── Start / Reset ─── */
 function startGame() {
@@ -473,7 +487,8 @@ function spawnOne() {
   const vx  = (dx / d) * spd + (Math.random() - 0.5) * 0.25;
   const vy  = (dy / d) * spd + (Math.random() - 0.5) * 0.25;
 
-  const size  = 30 + Math.floor(Math.random() * 22);
+  const maxSize = Math.min(W(), H()) < 500 ? 38 : 52;
+  const size  = 22 + Math.floor(Math.random() * (maxSize - 22));
   const wobPh = Math.random() * Math.PI * 2;
   const wobA  = 0.7 + Math.random() * 0.9;
   const wobF  = 0.022 + Math.random() * 0.018;
